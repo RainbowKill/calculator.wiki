@@ -43,11 +43,11 @@ graph TD
 
     subgraph GlobalStorage
         A[globalStorage] -->|JSON.parse| AM[cluster_config]
-        A[globalStorage] -->|{}| AN[adapterPoints]
-        A[globalStorage] -->|{}| AO[dspPartners]
-        A[globalStorage] -->|{}| AP[sspDspRate]
-        A[globalStorage] -->|{}| AQ[checkedBundles]
-        A[globalStorage] -->|{}| AR[CoreDSPqps]
+        A[globalStorage] -->|init| AN[adapterPoints]
+        A[globalStorage] -->|init| AO[dspPartners]
+        A[globalStorage] -->|init| AP[sspDspRate]
+        A[globalStorage] -->|init| AQ[checkedBundles]
+        A[globalStorage] -->|init| AR[CoreDSPqps]
     end
 
     subgraph HTTPServer
@@ -69,4 +69,3 @@ graph TD
         A[PrometheusService] -->|require| BB[prometheus.service]
         A[Prometheus_register] -->|require| BB[prometheus.service]
     end
-```
