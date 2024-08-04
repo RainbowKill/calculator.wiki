@@ -1,27 +1,72 @@
 ```mermaid
 graph TD
-    A[node_server]
-    A --> B[connectors]
-    B --> C[DSPConnectors.js]
-    B --> D[objects.json]
-    B --> E[SSPConnectors.js]
-    A --> F[Database.js]
-    A --> G[Functions]
-    G --> H[add-count-core-bid-qps-dsp.js]
-    G --> I[add-count-core-max-qps-dsp.js]
-    G --> J[...]
-    A --> K[index.js]
-    A --> L[Library.json]
-    A --> M[log.js]
-    A --> N[models]
-    N --> O[ModelDSP.js]
-    N --> P[...]
-    A --> Q[modules]
-    Q --> R[...]
-    A --> S[objects]
-    A --> T[pixalate-black-lists.js]
-    A --> U[prepare.js]
-    A --> V[server.js]
-    A --> W[services]
-    A --> X[utils]
+    A[Config] -->|require| B[config.json]
+    A[ServerConfig] -->|require| C[serverconfig.json]
+    A[Library] -->|require| D[Library.json]
+    A[Functions] -->|require| E[Functions]
+    A[Prepare] -->|require| F[prepare.js]
+    A[SSPConnectors] -->|require| G[SSPConnectors.js]
+    A[DSPConnectors] -->|require| H[DSPConnectors.js]
+    A[userSync] -->|require| I[cookieSync]
+    A[nativeModule] -->|require| J[native]
+    A[Log] -->|require| K[log.js]
+    A[http] -->|require| L[http]
+    A[https] -->|require| M[https]
+    A[urlp] -->|require| N[url]
+    A[clone] -->|require| O[clone]
+    A[fs] -->|require| P[fs]
+    A[dns] -->|require| Q[dns]
+    A[crypto] -->|require| R[crypto]
+    A[zlib] -->|require| S[zlib]
+    A[Aerospike] -->|require| T[Aerospike]
+    A[Memcached] -->|require| U[Memcached]
+    A[MongoClient] -->|require| V[MongoClient]
+    A[async] -->|require| W[async]
+    A[Agent] -->|require| X[agentkeepalive]
+    A[HttpsAgent] -->|require| Y[agentkeepalive]
+    A[region] -->|require| Z[serverconfig]
+    A[vast] -->|require| AA[vast]
+    A[utils] -->|require| AB[utils]
+    A[tcf2Module] -->|require| AC[tcf]
+    A[ModelDSP] -->|require| AD[ModelDSP]
+    A[XLSX] -->|require| AE[XLSX]
+
+    subgraph GlobalServices
+        A[globalServices] -->|new| AF[sspMinRequirementsStatsService]
+        A[globalServices] -->|new| AG[dspHourlyStatsService]
+        A[globalServices] -->|new| AH[userSync]
+        A[globalServices] -->|new| AI[memcached]
+        A[globalServices] -->|new| AJ[AerospikeClient]
+        A[globalServices] -->|new| AK[keepaliveAgent]
+        A[globalServices] -->|new| AL[keepaliveHttpsAgent]
+    end
+
+    subgraph GlobalStorage
+        A[globalStorage] -->|JSON.parse| AM[cluster_config]
+        A[globalStorage] -->|{}| AN[adapterPoints]
+        A[globalStorage] -->|{}| AO[dspPartners]
+        A[globalStorage] -->|{}| AP[sspDspRate]
+        A[globalStorage] -->|{}| AQ[checkedBundles]
+        A[globalStorage] -->|{}| AR[CoreDSPqps]
+    end
+
+    subgraph HTTPServer
+        A[HTTPServer] -->|createServer| AS[http.createServer]
+        AS -->|on connection| AT[socket.setNoDelay]
+        AS -->|on request| AU[handlerRequest]
+        AS -->|listen| AV[80]
+    end
+
+    subgraph HTTPS
+        A[https] -->|createServer| AW[https.createServer]
+        AW -->|listen| AX[443]
+    end
+
+    subgraph Prometheus
+        A[Registry] -->|require| AY[prom-client]
+        A[collectDefaultMetrics] -->|require| AZ[prom-client]
+        A[Counter] -->|require| BA[prom-client]
+        A[PrometheusService] -->|require| BB[prometheus.service]
+        A[Prometheus_register] -->|require| BB[prometheus.service]
+    end
 ```
